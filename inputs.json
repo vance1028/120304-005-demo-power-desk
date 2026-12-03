@@ -1,0 +1,154 @@
+{
+  "groups": [
+    {
+      "id": "G-a",
+      "maxW": 54,
+      "measurement": "total"
+    },
+    {
+      "id": "G-b",
+      "maxW": 55,
+      "measurement": "ports"
+    }
+  ],
+  "sets": [
+    {
+      "id": "P1",
+      "zone": "eu",
+      "profiles": [
+        5,
+        9
+      ]
+    },
+    {
+      "id": "P2",
+      "zone": "uk",
+      "profiles": [
+        5,
+        9
+      ]
+    },
+    {
+      "id": "P3",
+      "zone": "eu",
+      "profiles": [
+        5,
+        12
+      ]
+    }
+  ],
+  "visits": [
+    {
+      "id": "u1",
+      "zone": "eu",
+      "stages": [
+        "base",
+        "part-a"
+      ],
+      "needsW": [
+        23,
+        25
+      ],
+      "canSplit": true,
+      "start": 14,
+      "end": 29
+    },
+    {
+      "id": "u2",
+      "zone": "uk",
+      "stages": [
+        "full"
+      ],
+      "needsW": [
+        34
+      ],
+      "canSplit": false,
+      "start": 18,
+      "end": 37
+    }
+  ],
+  "powerWire": [
+    {
+      "id": "x1",
+      "kind": "negotiated",
+      "group": "G-a",
+      "port": "a1",
+      "set": "P1",
+      "profile": 9,
+      "at": 10
+    },
+    {
+      "id": "x2",
+      "kind": "negotiated",
+      "group": "G-a",
+      "port": "a2",
+      "set": "P3",
+      "profile": 12,
+      "at": 12
+    },
+    {
+      "id": "x3",
+      "kind": "groupDraw",
+      "group": "G-a",
+      "w": 46,
+      "at": 16
+    },
+    {
+      "id": "x4",
+      "kind": "loaded",
+      "group": "G-b",
+      "port": "b1",
+      "set": "P2",
+      "w": 34,
+      "at": 23
+    }
+  ],
+  "deskWire": [
+    {
+      "id": "d9",
+      "kind": "stage-start",
+      "visit": "u1",
+      "stage": "base",
+      "set": "P1",
+      "at": 18
+    },
+    {
+      "id": "d10",
+      "kind": "withdrawn",
+      "set": "P3",
+      "at": 20
+    },
+    {
+      "id": "d11",
+      "kind": "return",
+      "set": "P1",
+      "at": 24
+    }
+  ],
+  "adapters": [
+    {
+      "id": "ins1",
+      "group": "G-a",
+      "port": "a1",
+      "set": "P1",
+      "region": "eu",
+      "at": 9
+    },
+    {
+      "id": "ins2",
+      "group": "G-a",
+      "port": "a2",
+      "set": "P3",
+      "region": "uk",
+      "at": 11
+    },
+    {
+      "id": "ins3",
+      "group": "G-b",
+      "port": "b1",
+      "set": "P2",
+      "region": "uk",
+      "at": 21
+    }
+  ]
+}
