@@ -18,3 +18,7 @@
 从 GET /events 读取来件，以 stream 标明资料顶层的数组名。after 是已读取条数，从 0 开始，limit 为本页最多读多少条。该端点返回 stream、items、next、complete。items 每项有 offset 和原 event。偏移用于重复读取，不是设备动作号或时间。
 
 向 POST /commands 发送 JSON，包含请求 id 和 data。替身把原始来件输出到标准输出，用 HTTP 202 及同一个 id 回复 received。这只是传输收讫；设备实况和动作结果以各业务来件为准。
+
+## 后续办理的合成资料
+
+jointArrivals 的 after 仅见于 replays。两条后续分别与 same-window 现场资料对照，使用到 23 的实际来件，并保持两笔试用同时在同一个可用端口区域提出办理。labProfiles 是现场合成实验的相容配置事实，真实拿到设备仍要用各自的 loaded 和 stage-start。后续二选一不会同时发生。到期后实际交还才能使在用物件承接下个请求。

@@ -51,7 +51,15 @@
       ],
       "canSplit": true,
       "start": 14,
-      "end": 29
+      "end": 29,
+      "supplementarySpan": [
+        23,
+        28
+      ],
+      "requiresStageInWindow": true,
+      "alternatives": [
+        "remote-later"
+      ]
     },
     {
       "id": "u2",
@@ -64,7 +72,14 @@
       ],
       "canSplit": false,
       "start": 18,
-      "end": 37
+      "end": 37,
+      "activeWindow": [
+        23,
+        28
+      ],
+      "alternatives": [
+        "reschedule"
+      ]
     }
   ],
   "powerWire": [
@@ -149,6 +164,129 @@
       "set": "P2",
       "region": "uk",
       "at": 21
+    }
+  ],
+  "labProfiles": [
+    {
+      "id": "mobile-25",
+      "measuredMaxW": 25,
+      "group": "G-b",
+      "set": "P3",
+      "zone": "eu",
+      "ports": [
+        "b1"
+      ],
+      "availableSpan": [
+        23,
+        28
+      ]
+    },
+    {
+      "id": "whole-34",
+      "measuredMaxW": 34,
+      "group": "G-b",
+      "set": "P2",
+      "zone": "uk",
+      "ports": [
+        "b1"
+      ],
+      "availableSpan": [
+        23,
+        28
+      ]
+    }
+  ],
+  "jointArrivals": [
+    {
+      "kind": "bench-available",
+      "port": "b1",
+      "at": 23,
+      "reservation": null
+    },
+    {
+      "kind": "pending-stage",
+      "visit": "u1",
+      "stage": "part-a",
+      "at": 23
+    },
+    {
+      "kind": "present",
+      "visit": "u2",
+      "at": 23
+    },
+    {
+      "kind": "reviewed-original-combination",
+      "visit": "u1",
+      "stage": "base",
+      "at": 23
+    }
+  ],
+  "replays": [
+    {
+      "case": "part-a-now",
+      "after": [
+        {
+          "kind": "mounted",
+          "port": "b1",
+          "set": "P3",
+          "at": 24
+        },
+        {
+          "kind": "loaded",
+          "port": "b1",
+          "set": "P3",
+          "w": 25,
+          "at": 25
+        },
+        {
+          "kind": "stage-start",
+          "visit": "u1",
+          "stage": "part-a",
+          "set": "P3",
+          "at": 25
+        },
+        {
+          "kind": "reschedule-accepted",
+          "visit": "u2",
+          "at": 26,
+          "newWindow": [
+            30,
+            36
+          ]
+        },
+        {
+          "kind": "actual-return",
+          "visit": "u1",
+          "stage": "part-a",
+          "set": "P3",
+          "at": 28
+        }
+      ]
+    },
+    {
+      "case": "full-now",
+      "after": [
+        {
+          "kind": "stage-start",
+          "visit": "u2",
+          "stage": "full",
+          "set": "P2",
+          "at": 24
+        },
+        {
+          "kind": "remote-later-accepted",
+          "visit": "u1",
+          "stage": "part-a",
+          "at": 25
+        },
+        {
+          "kind": "actual-return",
+          "visit": "u2",
+          "stage": "full",
+          "set": "P2",
+          "at": 28
+        }
+      ]
     }
   ]
 }
